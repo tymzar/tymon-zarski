@@ -1,10 +1,10 @@
 "use client";
 
-import { useDarkMode, useMediaQuery } from "usehooks-ts";
-import { cn } from "@heroui/react";
-import { useEffect, useCallback, Suspense } from "react";
+import { useLocalStorage, useMediaQuery } from "usehooks-ts";
+import { useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
 import { UmamiIdentifier } from "./umami-identifier";
+import { Footer } from "./footer";
 
 type MainContentProps = {
   children: React.ReactNode;
@@ -12,46 +12,40 @@ type MainContentProps = {
 
 const DynamicNavbar = dynamic(() => import("./navbar"));
 const DynamicTableOfContents = dynamic(() =>
-  import("./table-of-contents").then((mod) => mod.TableOfContents)
+  import("./table-of-contents").then((mod) => mod.TableOfContents),
 );
 
 export function LayoutHandler({ children }: MainContentProps) {
-  const matches = useMediaQuery("(min-width: 1024px)", { defaultValue: true });
-  const { isDarkMode } = useDarkMode({
+  const matches = useMediaQuery("(min-width: 1024px)", {
     defaultValue: true,
+    initializeWithValue: false,
   });
-
-  const applyTheme = useCallback((theme: string) => {
-    document.documentElement.classList.remove("light", "dark");
-    document.documentElement.classList.add(theme);
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("heroui-theme", theme);
-  }, []);
+  const [isDarkMode] = useLocalStorage("usehooks-ts-dark-mode", true);
 
   useEffect(() => {
-    applyTheme(isDarkMode ? "dark" : "light");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const theme = isDarkMode ? "dark" : "light";
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDarkMode);
+    root.classList.toggle("light", !isDarkMode);
+    root.dataset.theme = theme;
+    localStorage.setItem("heroui-theme", theme);
+  }, [isDarkMode]);
 
   return (
     <>
-      <Suspense fallback={null}><UmamiIdentifier /></Suspense>
-      <div className="grid grid-cols-8 gap-4">
-        {!matches ? <DynamicNavbar /> : null}
-        {matches ? (
-          <div className="col-span-3 max-w-[300px]">
-            <DynamicTableOfContents />
-          </div>
-        ) : null}
-        <div
-          className={cn(
-            matches ? "col-span-5" : "col-span-8",
-            "py-8 sm:py-24"
-          )}
-        >
+      <Suspense fallback={null}>
+        <UmamiIdentifier />
+      </Suspense>
+      <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+        <aside className="hidden lg:block">
+          {matches && <DynamicTableOfContents />}
+        </aside>
+        <div className="mx-auto w-full min-w-0 max-w-[800px] pt-7 pb-32 sm:pt-12 lg:py-20">
           {children}
+          <Footer />
         </div>
       </div>
+      {!matches && <DynamicNavbar />}
     </>
   );
 }

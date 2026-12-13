@@ -1,4 +1,4 @@
-import { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 export interface SafariProps extends SVGProps<SVGSVGElement> {
   url?: string;
@@ -15,6 +15,8 @@ export function DesktopMockup({
   height = 753,
   ...props
 }: SafariProps) {
+  const clipId = useId();
+
   return (
     <svg
       width={width}
@@ -24,7 +26,7 @@ export function DesktopMockup({
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clipPath="url(#path0)">
+      <g clipPath={`url(#${clipId}-path0)`}>
         <path
           d="M0 52H1202V741C1202 747.627 1196.63 753 1190 753H12C5.37258 753 0 747.627 0 741V52Z"
           className="fill-[#E5E5E5] dark:fill-[#404040]"
@@ -135,14 +137,14 @@ export function DesktopMockup({
           x="1"
           y="52"
           preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#roundedBottom)"
+          clipPath={`url(#${clipId}-roundedBottom)`}
         />
       </g>
       <defs>
-        <clipPath id="path0">
+        <clipPath id={`${clipId}-path0`}>
           <rect width={width} height={height} fill="white" />
         </clipPath>
-        <clipPath id="roundedBottom">
+        <clipPath id={`${clipId}-roundedBottom`}>
           <path
             d="M1 52H1201V741C1201 747.075 1196.08 752 1190 752H12C5.92486 752 1 747.075 1 741V52Z"
             fill="white"

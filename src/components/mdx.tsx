@@ -67,7 +67,9 @@ function slugify(str: string) {
 
 function createHeading(level: number) {
   const Heading = ({ children }: { children: React.ReactNode }) => {
-    let slug = slugify(children as string);
+    const text = slugify(String(children));
+    // h2s join the sidebar table of contents, which only lists ids starting with "tc-".
+    let slug = level === 2 ? `tc-${text}` : text;
     return React.createElement(
       `h${level}`,
       { id: slug },

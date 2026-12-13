@@ -1,4 +1,4 @@
-import { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 export interface Iphone15ProProps extends SVGProps<SVGSVGElement> {
   width?: number;
@@ -13,6 +13,8 @@ export function MobileMockup({
   src,
   ...props
 }: Iphone15ProProps) {
+  const clipId = useId();
+
   return (
     <svg
       width={width}
@@ -64,11 +66,11 @@ export function MobileMockup({
           width="390"
           height="844"
           preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#roundedCorners)"
+          clipPath={`url(#${clipId}-roundedCorners)`}
         />
       )}
       <defs>
-        <clipPath id="roundedCorners">
+        <clipPath id={`${clipId}-roundedCorners`}>
           <rect
             x="21.25"
             y="19.25"

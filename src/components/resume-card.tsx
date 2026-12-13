@@ -1,119 +1,64 @@
-"use client";
-
-import { Card, CardHeader } from "@/components/ui/card";
-import { Avatar, Chip, cn } from "@heroui/react";
-import { motion } from "framer-motion";
-
-// framer-motion 11.x types are incompatible with React 19 — cast to avoid build errors
-const MotionDiv = motion.div as React.ComponentType<any>;
-import { ChevronRightIcon } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import { Accordion, Avatar } from "@heroui/react";
+import { ArrowUpRight } from "lucide-react";
 
 interface ResumeCardProps {
   logoUrl: string;
-  altText: string;
   title: string;
-  subtitle?: string;
-  href?: string;
+  subtitle: string;
+  href: string;
   badges?: readonly string[];
   period: string;
   description?: string;
 }
-export const ResumeCard = ({
+
+export function ResumeCard({
   logoUrl,
-  altText,
   title,
   subtitle,
   href,
   badges,
   period,
   description,
-}: ResumeCardProps) => {
-  const [isExpanded, setIsExpanded] = React.useState(false);
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (description) {
-      e.preventDefault();
-      setIsExpanded(!isExpanded);
-    }
-  };
-
+}: ResumeCardProps) {
   return (
-    <Link
-      href={href || "#"}
-      className="block cursor-pointer"
-      onClick={handleClick}
-    >
-      <Card className="flex">
-        <div className="flex-none">
-          <Avatar color="accent" className="bg-white ring-2 ring-accent/30">
+    <Accordion.Item id={title + period}>
+      <Accordion.Heading>
+        <Accordion.Trigger className="gap-3 py-5 text-left sm:gap-4">
+          <Avatar size="lg" className="shrink-0 bg-white">
             <Avatar.Image
               src={logoUrl}
-              alt={altText}
+              alt={title}
               className="object-contain"
             />
-            <Avatar.Fallback>{altText[0]}</Avatar.Fallback>
+            <Avatar.Fallback>{title[0]}</Avatar.Fallback>
           </Avatar>
-        </div>
-        <div className="flex-grow ml-4 items-center flex-col group">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-x-2 text-base">
-              <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm gap-2">
-                {title}
-                {badges && (
-                  <span className="inline-flex gap-x-2">
-                    {badges.map((badge, index) => (
-                      <Chip
-                        variant="primary"
-                        size="sm"
-                        color="default"
-                        className="text-xs"
-                        key={index}
-                      >
-                        {badge}
-                      </Chip>
-                    ))}
-                  </span>
-                )}
-                <ChevronRightIcon
-                  className={cn(
-                    "size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
-                    isExpanded ? "rotate-90" : "rotate-0"
-                  )}
-                />
-              </h3>
-              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right">
-                {period}
-              </div>
-            </div>
-            {subtitle && (
-              <div
-                className={cn("font-sans text-xs", badges ? "mt-[2px]" : "")}
-              >
-                {subtitle}
-              </div>
-            )}
-          </CardHeader>
-          {description && (
-            <MotionDiv
-              initial={{ opacity: 0, height: 0 }}
-              animate={{
-                opacity: isExpanded ? 1 : 0,
-
-                height: isExpanded ? "auto" : 0,
-              }}
-              transition={{
-                duration: 0.7,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-2 text-xs sm:text-sm"
+          <span className="grid min-w-0 flex-1 gap-x-3 gap-y-1 sm:grid-cols-[1fr_auto] sm:items-baseline">
+            <span className="font-semibold tracking-tight">{title}</span>
+            <span className="row-start-3 text-xs font-normal text-muted tabular-nums sm:row-start-auto sm:text-sm">
+              {period}
+            </span>
+            <span className="text-sm font-normal text-muted sm:col-span-2">
+              {subtitle}
+            </span>
+          </span>
+          <Accordion.Indicator className="shrink-0 text-muted" />
+        </Accordion.Trigger>
+      </Accordion.Heading>
+      <Accordion.Panel>
+        <Accordion.Body className="space-y-3 pb-5 text-[15px] leading-relaxed sm:pl-16">
+          {description && <p className="max-w-prose">{description}</p>}
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <a
+              className="inline-flex items-center gap-1 font-medium hover:underline"
+              href={href}
             >
-              {description}
-            </MotionDiv>
-          )}
-        </div>
-      </Card>
-    </Link>
+              {title}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </a>
+            {badges && <span className="text-muted">{badges.join(", ")}</span>}
+          </div>
+        </Accordion.Body>
+      </Accordion.Panel>
+    </Accordion.Item>
   );
-};
+}

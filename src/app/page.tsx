@@ -1,206 +1,175 @@
-"use server";
-
 import { Contact } from "@/components/contact";
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText, {
-  BLUR_FADE_DELAY,
-} from "@/components/magicui/blur-fade-text";
-import { PostCard } from "@/components/post-card";
 import { ProjectCard } from "@/components/project-card";
-import {
-  Publication,
-  PublicationAccordion,
-} from "@/components/publication-accordion";
+import { PublicationAccordion } from "@/components/publication-accordion";
 import { ResumeCard } from "@/components/resume-card";
+import { Skills } from "@/components/skills";
 import { DATA } from "@/data/resume";
 import { getSortedPostsData } from "@/utils/gatherPosts";
-import { Chip, ScrollShadow } from "@heroui/react";
-import { ViewAllPostsButton } from "@/components/view-all-posts-button";
+import { PostCard } from "@/components/post-card";
+import { Accordion, Avatar } from "@heroui/react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Markdown from "react-markdown";
-import { Skills } from "@/components/skills";
+import Link from "next/link";
 
-export default async function Page() {
-  const allPostsData = getSortedPostsData(3);
+export default function Page() {
+  const posts = getSortedPostsData(3);
 
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-9">
+    <main className="portfolio space-y-12 sm:space-y-16">
       <section>
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                as="h1"
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]} 🚀`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-          </div>
+        <h2 id="tc-about" className="sr-only">
+          About
+        </h2>
+        <div className="mb-7 flex items-center gap-3 border-b border-separator pb-5 font-semibold tracking-tight lg:hidden">
+          <Avatar>
+            <Avatar.Image src={DATA.avatarUrl} alt="" />
+            <Avatar.Fallback>{DATA.initials}</Avatar.Fallback>
+          </Avatar>
+          {DATA.name}
         </div>
-      </section>
-      <section>
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 id="tc-about" className="text-xl font-bold">
-            About
-          </h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
-        </BlurFade>
-      </section>
-      <section>
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 id="tc-work" className="text-xl font-bold">
-              Work Experience
-            </h2>
-          </BlurFade>
-          {DATA.work.map((work, id) => (
-            <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
-              <ResumeCard
-                key={work.company}
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
-                description={work.description}
-              />
-            </BlurFade>
-          ))}
+        <p className="text-sm font-medium text-muted sm:text-base">
+          {DATA.hero.eyebrow}
+        </p>
+        <h1 className="mt-4 max-w-[790px] text-balance text-[clamp(2.45rem,5vw,4.25rem)] leading-[1.055] font-semibold tracking-[-0.055em]">
+          {DATA.hero.headline}
+        </h1>
+        <div className="mt-4 max-w-[680px] space-y-3 text-pretty leading-relaxed text-muted sm:text-lg">
+        <Markdown
+          components={{
+            strong: ({ children }) => (
+              <strong className="font-medium text-foreground">{children}</strong>
+            ),
+          }}
+        >
+          {DATA.hero.paragraphs.join("\n\n")}
+        </Markdown>
         </div>
-      </section>
-      <section>
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 id="tc-education" className="text-xl font-bold">
-              Education
-            </h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
-            <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={`${education.start} - ${education.end}`}
-              />
-              {education.publications && education.publications.length > 0 && (
-                <BlurFade delay={BLUR_FADE_DELAY * 8 + id * 0.05}>
-                  <PublicationAccordion
-                    publications={education.publications as Array<Publication>}
-                  />
-                </BlurFade>
-              )}
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section className="flex flex-col gap-3">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 id="tc-blog" className="text-xl font-bold">
-              Posts
-            </h2>
-          </BlurFade>
-          <ScrollShadow orientation="horizontal" size={15} hideScrollBar>
-            <div className="flex gap-3">
-              {allPostsData.map(({ id, ...restProps }) => (
-                <PostCard
-                  className="min-w-[350px] sm:min-w-[400px] h-[200px] sm:h-[250px]"
-                  key={id}
-                  id={id}
-                  {...restProps}
-                />
-              ))}
-            </div>
-          </ScrollShadow>
-        </div>
-        <ViewAllPostsButton />
-      </section>
-      <section>
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 id="tc-skills" className="text-xl font-bold">
-              Skills
-            </h2>
-          </BlurFade>
-          <Skills />
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Chip color="accent" size="sm" variant="primary" key={skill}>
-                  {skill}
-                </Chip>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section>
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <Chip id="tc-projects" color="accent" variant="primary">
-                  My Projects
-                </Chip>
-                <h2
-                  id="tc-projects"
-                  className="text-3xl font-bold tracking-tighter sm:text-5xl"
-                >
-                  Check out my latest work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-medium sm:gap-7">
+          <a
+            href="#tc-contact"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-accent-foreground hover:bg-accent-hover"
+          >
+            Get in touch <ArrowUpRight className="size-4" />
+          </a>
+          {[DATA.contact.social.GitHub, DATA.contact.social.LinkedIn].map(
+            ({ name, url }) => (
+              <a
+                key={name}
+                href={url}
+                className="inline-flex items-center gap-1 hover:underline"
               >
-                <ProjectCard
-                  href={project.href}
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.technologies}
-                  mockups={project.mockups}
-                  links={project.links}
-                />
-              </BlurFade>
-            ))}
-          </div>
+                {name}
+                <ArrowUpRight className="size-4" />
+              </a>
+            ),
+          )}
         </div>
       </section>
-      <section>
-        <Contact />
+
+      <section className="space-y-6">
+        <h2 id="tc-projects">Things I’ve built</h2>
+        <div className="grid gap-9 sm:grid-cols-2 sm:gap-6">
+          {DATA.projects.slice(0, 2).map((project) => (
+            <ProjectCard key={project.title} {...project} />
+          ))}
+        </div>
+        <Accordion className="project-accordion">
+          <Accordion.Item id="more-projects">
+            <Accordion.Heading>
+              <Accordion.Trigger className="py-4 font-medium">
+                More things I’ve built <Accordion.Indicator />
+              </Accordion.Trigger>
+            </Accordion.Heading>
+            <Accordion.Panel>
+              <Accordion.Body className="grid gap-8 py-5 sm:grid-cols-2">
+                {DATA.projects.slice(2).map((project) => (
+                  <ProjectCard key={project.title} {...project} />
+                ))}
+              </Accordion.Body>
+            </Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
       </section>
+
+      <section className="space-y-3">
+        <h2 id="tc-work">Experience</h2>
+        <Accordion allowsMultipleExpanded>
+          {DATA.work.map((work) => (
+            <ResumeCard
+              key={work.company}
+              logoUrl={work.logoUrl}
+              title={work.company}
+              subtitle={work.title}
+              href={work.href}
+              badges={work.badges}
+              period={`${work.start} – ${work.end}`}
+              description={work.description}
+            />
+          ))}
+        </Accordion>
+      </section>
+
+      <section className="space-y-3">
+        <h2 id="tc-education">Education</h2>
+        <div className="education-entries">
+          {DATA.education.map((entry) => (
+            <article key={entry.degree} className="pb-5 last:pb-0">
+              <Accordion>
+                <ResumeCard
+                  href={entry.href}
+                  logoUrl={entry.logoUrl}
+                  title={entry.school}
+                  subtitle={entry.degree}
+                  description={entry.description}
+                  period={`${entry.start} – ${entry.end}`}
+                />
+              </Accordion>
+              <div className="empty:hidden sm:pl-16">
+                {!!entry.manuscripts?.length && (
+                  <PublicationAccordion
+                    heading="Manuscripts in preparation"
+                    publications={entry.manuscripts}
+                  />
+                )}
+                {!!entry.publications?.length && (
+                  <PublicationAccordion publications={entry.publications} />
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 id="tc-blog">Writing</h2>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-sm hover:underline"
+          >
+            All posts <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {posts.map(({ id, title, date, coverImage, project, part }) => (
+            <PostCard
+              key={id}
+              id={id}
+              title={title}
+              date={date}
+              coverImage={coverImage}
+              project={project}
+              part={part}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <h2 id="tc-skills">What I build with</h2>
+        <Skills />
+      </section>
+      <Contact email={DATA.contact.email} />
     </main>
   );
 }

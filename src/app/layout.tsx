@@ -53,8 +53,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-background" suppressHydrationWarning>
+    <html lang="en" className={cn("bg-background", fontSans.variable)} suppressHydrationWarning>
       <head>
+        {/* Apply the saved theme before the first paint so dark-mode visitors don't see a light flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=true;try{var v=localStorage.getItem("usehooks-ts-dark-mode");if(v!==null)d=JSON.parse(v)}catch(e){}var r=document.documentElement,t=d?"dark":"light";r.classList.add(t);r.dataset.theme=t})()`,
+          }}
+        />
         <link
           rel="icon"
           type="image/png"
@@ -73,10 +79,7 @@ export default function RootLayout({
         <Script defer src="https://cloud.umami.is/script.js" data-website-id="37ff8097-f578-4218-804d-aa1b7934334d"></Script>
       </head>
       <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-5xl mx-auto px-6",
-          fontSans.variable
-        )}
+        className="min-h-screen bg-background font-sans antialiased max-w-[1184px] mx-auto px-5 sm:px-8"
       >
         <LayoutHandler>{children}</LayoutHandler>
       </body>

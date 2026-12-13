@@ -27,13 +27,13 @@ function getNestedHeadings(headingElements: NodeListOf<HTMLElement>) {
 export function useHeadingData(pathname: string) {
   const [nestedHeadings, setNestedHeadings] = useState<Array<HeadingItem>>([]);
 
-  // update on content change or url change
+  // Read rendered heading text on the next frame after navigation.
   useEffect(() => {
-    const headingElements = document.querySelectorAll<HTMLElement>("h2");
-
-    const newNestedHeadings = getNestedHeadings(headingElements);
-
-    setNestedHeadings(newNestedHeadings);
+    const frame = requestAnimationFrame(() => {
+      const headings = document.querySelectorAll<HTMLElement>("h2");
+      setNestedHeadings(getNestedHeadings(headings));
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return { nestedHeadings };

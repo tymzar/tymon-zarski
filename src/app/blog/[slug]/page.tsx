@@ -1,11 +1,8 @@
-"use server";
-
+import { formatPostDate } from "@/utils/post-date";
 import { getPostBySlug, getSortedPostsData } from "@/utils/gatherPosts";
-import { Chip, Separator } from "@heroui/react";
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import { Icon } from "@iconify/react";
-import { Fragment } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import OptimizedImage from "next/image";
 
@@ -100,84 +97,77 @@ export default async function Page({ params }: PageProps) {
   });
 
   return (
-    <div>
-      <h1 className="text-3xl font-bold">{postContent.title}</h1>
-      <h2 className="text-xl font-medium text-muted-foreground">
-        {postContent.project}
-      </h2>
-      <div className="flex items-center relative w-fit my-3">
-        <OptimizedImage
-          src={postContent.coverImage}
-          alt={postContent.title}
-          width={600}
-          height={340}
-          className="rounded-[24px] object-cover"
-          loading="eager"
-        />
-        <Chip
-          color="accent"
-          size="sm"
-          variant="primary"
-          className="absolute top-3 left-3 z-50  "
-        >
-          Published on {postContent.date.toLocaleDateString()}
-        </Chip>
-        {postContent.part && (
-          <Chip
-            color="accent"
-            size="sm"
-            variant="primary"
-            className="absolute top-3 right-3 z-50"
-          >
-            Part #{postContent.part}
-          </Chip>
+    <article>
+      <header>
+        {postContent.project && (
+          <p className="text-sm font-medium text-muted sm:text-base">
+            {postContent.project}
+            {postContent.part && ` · Part ${postContent.part}`}
+          </p>
         )}
-      </div>
+        <h1 className="mt-3 text-balance text-[clamp(2rem,4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.045em]">
+          {postContent.title}
+        </h1>
+        <p className="mt-3 text-sm text-muted">
+          <time dateTime={postContent.date.toISOString().slice(0, 10)}>
+            {formatPostDate(postContent.date)}
+          </time>
+        </p>
+      </header>
+
+      <OptimizedImage
+        src={postContent.coverImage}
+        alt=""
+        width={800}
+        height={450}
+        sizes="(max-width: 840px) 100vw, 800px"
+        className="mt-8 aspect-video w-full rounded-2xl bg-white object-cover"
+        loading="eager"
+      />
 
       <Markdown
         rehypePlugins={[rehypeRaw]}
         components={globalComponents as any}
-        className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert"
+        className="prose mt-10 max-w-none text-pretty text-[15px] leading-relaxed text-foreground dark:prose-invert prose-headings:tracking-tight prose-h2:mt-12 prose-h3:mt-8 prose-img:rounded-xl"
       >
         {postContent.content}
       </Markdown>
 
-      <section className="mt-8">
-        <Separator />
-
-        <div className="flex justify-between mt-4">
-          <div className="flex flex-col items-start gap-1 w-1/2">
-            {prevPost && (
-              <Fragment>
-                <span className="text-muted-foreground text-tiny">
-                  {prevPost.title}
-                </span>
-                <Link href={`/blog/${prevPost.id}`}>
-                  <Chip color="accent" size="sm" variant="primary">
-                    <Icon icon="akar-icons:arrow-left" />
-                    Previous Part
-                  </Chip>
-                </Link>
-              </Fragment>
-            )}
-          </div>
-          <div className="flex flex-col items-end gap-1 w-1/2">
-            {nextPost && (
-              <Fragment>
-                <span className="text-muted-foreground text-tiny text-right">
-                  {nextPost.title}
-                </span>
-                <Link href={`/blog/${nextPost.id}`}>
-                  <Chip color="accent" size="sm" variant="primary">
-                    Next Part
-                    <Icon icon="akar-icons:arrow-right" />
-                  </Chip>
-                </Link>
-              </Fragment>
-            )}
-          </div>
-        </div>
-      </section>
-    </div>
+      {(prevPost || nextPost) && (
+        <nav
+          aria-label="More in this series"
+          className="mt-14 grid gap-4 border-t border-separator pt-6 sm:grid-cols-2"
+        >
+          {prevPost ? (
+            <Link
+              href={`/blog/${prevPost.id}`}
+              className="group rounded-2xl p-4 hover:bg-surface-secondary"
+            >
+              <span className="inline-flex items-center gap-1 text-sm text-muted">
+                <ArrowLeft className="size-4" /> Previous part
+              </span>
+              <span className="mt-1 block font-medium group-hover:underline">
+                {prevPost.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextPost && (
+            <Link
+              href={`/blog/${nextPost.id}`}
+              className="group rounded-2xl p-4 text-right hover:bg-surface-secondary"
+            >
+              <span className="inline-flex items-center gap-1 text-sm text-muted">
+                Next part <ArrowRight className="size-4" />
+              </span>
+              <span className="mt-1 block font-medium group-hover:underline">
+                {nextPost.title}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
+    </article>
   );
 }

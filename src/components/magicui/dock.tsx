@@ -2,10 +2,10 @@
 
 import { cn } from "@heroui/react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import React, { PropsWithChildren, useRef } from "react";
 
-// framer-motion 11.x types are incompatible with React 19 — cast to avoid build errors
+// Cast keeps the forwarded ref and loose props compatible with React 19 types.
 const MotionDiv = motion.div as React.ComponentType<any>;
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
@@ -37,7 +37,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 
     const renderChildren = () => {
       return React.Children.map(children, (child: any) => {
-        if (React.isValidElement(child)) {
+        if (React.isValidElement(child) && child.type === DockIcon) {
           return React.cloneElement(child, {
             mousex,
             magnification,

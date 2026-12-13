@@ -1,93 +1,108 @@
 "use client";
 
-import BlurFade from "./magicui/blur-fade";
-import { useForm, SubmitHandler } from "react-hook-form";
-import { Button, Chip, Input, TextArea } from "@heroui/react";
-import { useRouter } from "next/navigation";
-import { DATA } from "@/data/resume";
-import { BLUR_FADE_DELAY } from "./magicui/blur-fade-text";
+import { Button, Input, TextArea } from "@heroui/react";
+import { Check, Copy } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { track } from "@/utils/analytics";
 
-type ContactFormInputs = {
+type ContactFields = {
   name: string;
   topic: string;
   message: string;
 };
 
-export function Contact() {
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? (
+    <p id={id} role="alert" className="text-sm text-danger">
+      {message}
+    </p>
+  ) : null;
+}
+
+export function Contact({ email }: { email: string }) {
+  const [status, setStatus] = useState("");
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormInputs>();
+  } = useForm<ContactFields>();
 
-  const router = useRouter();
-
-  const onSubmit: SubmitHandler<ContactFormInputs> = (data) => {
-    const { name, topic, message } = data;
-
-    track("contact_form_submit", { topic });
-
-    const templateMailToString = (
-      name: string,
-      topic: string,
-      message: string
-    ) => {
-      return `mailto:${DATA.contact.email}?subject=Inquire - ${topic} - ${name}&body=${message}`;
+  function field(name: keyof ContactFields, prompt: string, invalid: boolean) {
+    return {
+      ...register(name, {
+        validate: (value) => value.trim().length > 0 || prompt,
+      }),
+      id: `contact-${name}`,
+      required: true,
+      "aria-invalid": invalid,
+      "aria-describedby": invalid ? `contact-${name}-error` : undefined,
+      className: "w-full min-w-0",
     };
+  }
 
-    void router.push(templateMailToString(name, topic, message));
-  };
+  function openDraft({ name, topic, message }: ContactFields) {
+    const subject = encodeURIComponent(topic.trim());
+    const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}`);
+    track("contact_form_submit");
+    window.location.assign(`mailto:${email}?subject=${subject}&body=${body}`);
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Copied");
+    } catch {
+      setStatus(`Copy this address manually instead: ${email}`);
+    }
+  }
 
   return (
-    <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-      <BlurFade delay={BLUR_FADE_DELAY * 16}>
-        <div className="space-y-3">
-          <Chip id="tc-contact" color="accent" variant="primary">
-            Contact
-          </Chip>
-          <h2
-            id="tc-contact"
-            className="text-3xl font-bold tracking-tighter sm:text-5xl"
-          >
-            Get in Touch
-          </h2>
-          <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Want to chat? Have a question? Feel free to reach out to me using
-            the form below. I&apos;ll get back to you as soon as I can.
-          </p>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-3">
-                <Input
-                  type="text"
-                  placeholder="Name"
-                  required
-                  {...register("name", { required: true })}
-                  aria-invalid={!!errors.name}
-                />
-                <Input
-                  type="text"
-                  placeholder="Topic"
-                  required
-                  {...register("topic", { required: true })}
-                  aria-invalid={!!errors.topic}
-                />
-              </div>
-              <TextArea
-                placeholder="Description"
-                className="w-full"
-                required
-                {...register("message", { required: true })}
-                aria-invalid={!!errors.message}
-              />
-              <Button fullWidth type="submit" variant="primary">
-                Send message
-              </Button>
-            </div>
-          </form>
+    <section className="space-y-5 border-t border-separator pt-10">
+      <div className="space-y-2">
+        <h2 id="tc-contact">Let’s talk</h2>
+        <p className="text-pretty text-muted">
+          Building something with documents, language models or messy data? I’d like to hear about it.
+        </p>
+      </div>
+      <form noValidate className="space-y-4" onSubmit={handleSubmit(openDraft)}>
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          <div className="grid gap-2">
+            <label htmlFor="contact-name" className="text-sm font-medium">
+              Your name
+            </label>
+            <Input {...field("name", "Enter your name.", !!errors.name)} autoComplete="name" />
+            <FieldError id="contact-name-error" message={errors.name?.message} />
+          </div>
+          <div className="grid gap-2">
+            <label htmlFor="contact-topic" className="text-sm font-medium">
+              Subject
+            </label>
+            <Input {...field("topic", "Add a subject for your email.", !!errors.topic)} />
+            <FieldError id="contact-topic-error" message={errors.topic?.message} />
+          </div>
         </div>
-      </BlurFade>
-    </div>
+        <div className="grid gap-2">
+          <label htmlFor="contact-message" className="text-sm font-medium">
+            Message
+          </label>
+          <TextArea {...field("message", "Write a message.", !!errors.message)} rows={4} />
+          <FieldError id="contact-message-error" message={errors.message?.message} />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit" variant="primary">
+            Open email draft
+          </Button>
+          {/* If no mail app is set up, the draft won't open; copying the address is the fallback. */}
+          <Button type="button" variant="ghost" onPress={copyEmail}>
+            {status === "Copied" ? <Check /> : <Copy />}
+            {status === "Copied" ? "Copied" : "Copy email"}
+          </Button>
+          <span className="break-words text-sm text-muted" role="status">
+            {status === "Copied" ? null : status}
+          </span>
+        </div>
+      </form>
+    </section>
   );
 }

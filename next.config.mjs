@@ -6,6 +6,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 export default withBundleAnalyzer({
+  reactCompiler: true,
   images: {
     deviceSizes: [640, 960, 1280, 1600, 1920],
   },

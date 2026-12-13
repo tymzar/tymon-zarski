@@ -2,48 +2,37 @@ import { Icons } from "@/components/icons";
 import { HomeIcon, Book } from "lucide-react";
 
 export const DATA = {
-  name: "Tymon Żarski",
+  name: "Tymon Lesław Żarski",
   initials: "TŻ",
   nick: "tymzar",
   url: "https://tymonzar.ski",
-  location: "Warsaw, Poland",
+  location: "Zurich, Switzerland",
   description:
-    "Software Engineer, AI Enthusiast. Passionate about building innovative solutions that drive business growth, enhance user experiences and scientific research.",
-  summary:
-    "Software Engineer with expertise in full-stack development, **NLP** systems, data extraction, and automation. Strong background in **Python**, **React**, **TypeScript**, and **Docker**. Demonstrated success in improving processes, leveraging **LLMs**, strengthening security, and leading technical interviews and project planning. Committed to continuous improvement and driving innovation in software engineering.",
+    "Senior software engineer in Zurich building products end to end, from backend services and data pipelines to interfaces and the AI that reads documents.",
+  hero: {
+    eyebrow: "Senior software engineer in Zurich, Switzerland",
+    headline: "I build products end\u00a0to\u00a0end. Lately, they read documents.",
+    paragraphs: [
+      "Five years of backend services, frontends and data pipelines, at a top-10 hedge fund, one of Poland’s largest banks and now in Zurich. I work across the whole path: the API, the queue behind it, the interface on top and the tests that keep it honest.",
+      "Today I build **document AI** for Swiss lenders at Hypodossier and lead a team of five at IDEAS. On the side, I’m the founding CTO of JobNab and I build ResearchRadar.",
+    ],
+  },
+  cvUrl: "/Tymon_Zarski_CV.pdf",
   avatarUrl: "/me.png",
-  skills: [
-    "Python",
-    "Typescript",
-    "Javascript",
-    "Go",
-    "Spacy",
-    "React",
-    "Redux",
-    "Html5",
-    "Css3",
-    "Node.js",
-    "Express",
-    "Next.js",
-    "Google Cloud",
-    "Amazonaws",
-    "Postgresql",
-    "Overleaf",
-    "Nginx",
-    "Mui",
-    "Testinglibrary",
-    "Jest",
-    "Shopify",
-    "Docker",
-    "Git",
-    "Jira",
-    "Github",
-    "Gitlab",
-    "Visual Studio Code",
-    "Asana",
-    "Netlify",
-    "Figma",
-  ],
+  skillGroups: {
+    "Languages & frameworks": [
+      "Python", "TypeScript", "JavaScript", "SQL", "FastAPI", "Django", "Node.js", "React", "Next.js",
+    ],
+    "AI & machine learning": [
+      "PyTorch", "scikit-learn", "spaCy", "vLLM", "SGLang", "MCP", "RAG", "LiteLLM", "LangGraph",
+    ],
+    "Data & messaging": [
+      "PostgreSQL", "pgvector", "Redis", "RabbitMQ", "Kafka", "Databricks", "PySpark", "Airflow",
+    ],
+    "Infrastructure & testing": [
+      "Docker", "Kubernetes", "Terraform", "AWS", "Google Cloud", "Playwright", "Jest", "Sentry",
+    ],
+  } as const,
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     {
@@ -95,81 +84,117 @@ export const DATA = {
     {
       company: "Hypodossier",
       href: "https://www.hypodossier.ch",
-      badges: ["Python", "React"],
-      location: "Zurich, On-Site",
-      title: "Senior R&D Engineer & Technical Product Owner",
-      logoUrl: "/hypodossier_logo.jpeg",
+      badges: ["Django", "PyTorch"],
+      location: "Zurich, Switzerland",
+      title: "Senior Forward Deployed Engineer & Technical Product Owner",
+      logoUrl: "/hypodossier.svg",
       start: "Jun 2025",
       end: "Present",
       description:
-        "Built end-to-end features for a document-processing platform across frontend and backend. Created a contextual data provider driven by extraction outputs from mortgage documents, extending product capabilities and enabling smoother user integrations. Optimized CI/CD and deployment (containerization, release automation), shortening release cycles and improving reliability and operational efficiency.",
+        "Swiss mortgage files arrive as stacks of PDFs. I turn them into structured data lenders can rely on, and I own the two integrations that three Swiss clients run in production. I also built a model that reads a floor plan and measures its net living area: a median error of 2.6%, with 76% of plans within 5%. A Swiss bank has piloted it.",
     },
     {
       company: "IDEAS Research Institute",
       href: "https://www.linkedin.com/company/ideas-research-institute",
-      badges: ["Python", "React"],
-      location: "Warsaw, Remote",
-      title: "AI Engineer (50% FTE)",
-      logoUrl: "/IDEAS_logo.png",
+      badges: ["Python", "vLLM"],
+      location: "Zurich, Remote",
+      title: "Senior Research Engineer",
+      logoUrl: "/ideas.webp",
       start: "Aug 2025",
       end: "Present",
       description:
-        "Built an end-to-end document LLM extraction pipeline combining layout-aware OCR (Tesseract/EasyOCR, PaddleOCR, PyMuPDF) with LLMs (Qwen, Deepseek, GPT-OSS family) to collect notarial entities into schema-constrained JSON. Optimized performance by migrating from Ollama to production LLM backends like vLLM and SGLang, architecting a message-driven OCR-to-LLM workflow with RabbitMQ and a Python worker bridge, and containerizing services with Docker while tuning runtime parameters to balance quality and latency on DataCrunch infrastructure.",
+        "Municipal staff in Poland read notarial deeds line by line. I lead the team of five behind ExtrAct, which reads each deed first so staff only review what it found. It gets about 95% of the details right across 350+ real deeds, and Poland’s Ministry of Digital Affairs presented it as roughly five times faster than doing it by hand.",
     },
     {
-      company: "Point 72",
+      company: "JobNab",
+      logoUrl: "/jobnab.png",
+      href: "https://jobnab.ai/",
+      badges: ["TypeScript", "MCP"],
+      location: "Zurich, Remote",
+      title: "Founding CTO",
+      start: "Nov 2025",
+      end: "Present",
+      description:
+        "We watch 1,097 career pages so job seekers don’t have to. Then we found that 45.8% of our alerts were duplicates. I traced it to the model reading the same posting slightly differently on each run, and gave every job a stable identity instead. In a dry run it merged 2,549 duplicates without wrongly merging a single distinct job.",
+    },
+    {
+      company: "Point72",
       href: "https://point72.com",
-      badges: ["Python"],
-      location: "Warsaw, Poland",
-      title: "Software Engineer II",
+      badges: ["PySpark", "AWS"],
+      location: "US, Remote",
+      title: "Software/Data Engineer, MI Data",
       logoUrl: "/p72.png",
       start: "Oct 2024",
       end: "Jun 2025",
       description:
-        "At Point72, I focused on developing and optimizing pipelines, building and maintaining APIs, and utilizing AWS services to create scalable and efficient solutions. I engineered data-driven dashboards using Dash, integrating them with backend services and APIs to deliver actionable insights. My work involved designing and implementing robust data pipelines, ensuring seamless data flow and processing across various platforms, while leveraging AWS to enhance system performance and reliability. I also played a key role in API development, enabling smooth integration between services and enhancing overall system functionality.",
+        "Equity analysts at one of the world’s ten largest hedge funds needed answers from 120+ geospatial datasets. I built the pipelines behind them and an AI assistant that lets analysts query and plot the data just by asking. I also built a lineage graph that traces every time series back to its source, so the team could investigate incidents and check data before it was published.",
     },
     {
-      company: "mServices",
+      company: "mBank via mServices",
+      href: "https://www.mbank.pl/",
       badges: ["React", "Python"],
-      href: "https://mservices.com.pl",
-      location: "Remote",
-      title: "Software Engineer",
+      location: "Warsaw, Poland",
+      title: "Senior Software Engineer",
       logoUrl: "/ms.png",
-      start: "June 2021",
+      start: "Jun 2021",
       end: "Sep 2024",
       description:
-        'I engineered and implemented a Python-based NLP system for mKanon using FastAPI, Spacy, Morfeusz2, and scikit-learn for data classification and dimension reduction, while also developing a task analysis dashboard to optimize internal processes through clustering techniques. My work on the "CCL Component Library" involved adding features to key components, building large components, and integrating them with business logic. Additionally, I developed SPAs connected to API endpoints for mBank clients, resolved frontend security vulnerabilities, and introduced new DOM handling logic for mKanon. I automated visual testing for Design System components and integrated automation tools like Gmail API and GCP. Furthermore, I led technical interviews, managed project planning, and drove process improvements that enhanced team collaboration and overall efficiency.',
+        "Three years at one of Poland’s largest banks. I led the rebuild of the NLP system behind mKanon, which classifies documents and reads their sentiment. I put 100+ design-system components under visual regression tests, and built a review tool that cut the time creative agencies spent uploading and revising assets by 70%.",
     },
     {
       company: "Onwelo",
       href: "https://onwelo.com",
-      badges: ["TypeScript"],
+      badges: ["Angular"],
       location: "Warsaw, Poland",
-      title: "Front-end Engineer Intern",
+      title: "Front-end Developer Intern",
       logoUrl: "/onwelo.jpg",
-      start: "July 2020",
+      start: "Jul 2020",
       end: "Sep 2020",
       description:
-        "Developed commercial web applications for the banking sector using Angular 11, JavaScript, and TypeScript. Enhanced office organization during the pandemic by optimizing an internal web application.",
+        "A summer building banking apps in Angular and TypeScript, plus improvements to the internal app that organised the office during the pandemic.",
     },
   ],
   education: [
     {
       school: "Warsaw University of Technology",
-      href: "https://repo.pw.edu.pl/info/author/WUTaf2c6fafab1a44ca9b01fc682be28f9b",
-      degree: "Bachelor's Degree of Computer Science (BCS)",
+      href: "https://www.pw.edu.pl/engpw",
+      degree: "MSc in Applied Computer Science",
       logoUrl: "/wut.png",
-      start: "2020",
-      end: "2024",
+      start: "Oct 2025",
+      end: "Feb 2027 (expected)",
+      description:
+        "My thesis is CVDU, a model that answers questions about long, multi-page documents and points to the exact spot on the page behind each answer, so you can check it instead of trusting it. GPA so far: 4.47/5.",
+      manuscripts: [
+        {
+          title: "CVDU: Context and Visual Document Understanding with Grounded Multi-Page Generation",
+          abstract:
+            "Answers questions across multi-page documents and cites the exact spot on the page where it found the evidence.",
+        },
+        {
+          title: "Layout as Timing: Temporal Positional Codes for Spiking Document Understanding",
+          abstract:
+            "What if a network read a page’s layout through timing? This paper encodes where things sit on a page as when spiking neurons fire.",
+        },
+      ],
+    },
+    {
+      school: "Warsaw University of Technology",
+      href: "https://www.pw.edu.pl/engpw",
+      degree: "BSc in Computer Science",
+      logoUrl: "/wut.png",
+      start: "Oct 2020",
+      end: "Jun 2024",
+      description:
+        "Computer systems and networks, a Rector’s Scholarship in 2023–24 (top 8%) and a final GPA of 4.56/5. My thesis asked how to strip personal data out of text without destroying what it means. The paper below takes that question further.",
       publications: [
         {
           title:
             "Enhancing Privacy While Preserving Context in Text Transformations by Large Language Models",
           href: "https://doi.org/10.3390/info16010049",
           abstract:
-            "Data security is a critical concern for internet users, primarily as more people rely on social networks and online tools daily. Despite the convenience, many users are unaware of the risks posed to their sensitive and personal data. This study addresses this issue by presenting a comprehensive solution to prevent personal data leakage using online tools. We developed a solution that enhances user privacy by identifying and anonymizing named entity classes representing sensitive data while maintaining the original context by swapping source entities for functional data. Our approach utilizes natural language processing methods, combining machine learning tools such as **MITIE** and **spaCy** with rule-based text analysis. We employed regular expressions and large language models to anonymize text, preserving its context for further processing or enabling restoration to the original form after transformations. The results demonstrated the effectiveness of our custom-trained models, achieving an **F1-score of 0.8292**. Additionally, the proposed algorithms successfully preserved context in approximately **93.23% of test cases**, indicating a promising solution for secure data handling in online environments.",
-          authors: "Żarski, T.L. & Janicki, A.",
-          date: "14/01/2025",
+            "How do you hide who someone is from a language model without confusing it? Artur Janicki and I swap sensitive details for realistic stand-ins, let the model do its work, then swap the originals back. The context survived in **93.23% of test cases**.",
+          authors: "Tymon Żarski & Artur Janicki",
+          date: "14 Jan 2025",
           publisher: "/mdpi.jpg",
           graphicalAbstractSrc: "/privacy-ga.png",
         },
@@ -178,79 +203,87 @@ export const DATA = {
     {
       school: "Universitat Politècnica de València",
       href: "https://www.upv.es/",
-      degree: "International Exchange - Escuela de Ingeniería Informática",
+      degree: "Exchange in Software Engineering",
       logoUrl: "/upv.jpg",
-      start: "2021",
-      end: "2021",
-      publications: [],
+      start: "Sep 2022",
+      end: "Jan 2023",
+      description:
+        "A semester of software engineering in Valencia. On the side, I mentored a junior React team at GoIT, running their code reviews and knowledge-sharing sessions.",
     },
   ],
   projects: [
     {
-      title: "My portfolio",
-      href: "https://tymon-zar.ski",
-      active: true,
-      description:
-        "My personal portfolio website, built with **Next.js**, **NextUI**, **TailwindCSS**. It showcases my work, skills, and experience in software engineering and web development. Next addition to the website will be a **RAG** that will allow you to get to know me better.",
-      technologies: ["Next.js", "NextUI", "TailwindCSS", "MDX", "GitHub"],
-      links: [
-        {
-          type: "Website",
-          href: "#",
-          icon: <Icons.globe className="size-4" />,
-        },
-      ],
+      title: "ResearchRadar",
+      summary: "Every AI-generated research insight, traced back to the evidence in the paper. It started as our winning entry at IDEASHACK 2026.",
       mockups: {
-        mobile: "/portfolio-430x880.png",
-        desktop: "/portfolio-1200x750.png",
+        desktop: "/researchradar-desktop.webp",
+        mobile: "/researchradar-mobile.webp",
+      },
+      date: "Jul 2026 – Present",
+      href: "https://researchradar.dev/",
+      description:
+        "It began as a hackathon prototype: I led a team of four to first place among 20 teams at **IDEASHACK 2026**. Now it’s a live product. One model extracts claims from a paper, a second checks them independently, and every insight links back to its evidence. Calibrating it against EU technology-readiness ratings lifted agreement from **64% to 79%**.",
+      technologies: ["Python", "Next.js", "pgvector", "Redis", "MCP"],
+    },
+    {
+      title: "Harbor",
+      summary: "Can a stylesheet run a neural network? This one reorders a page on your device, and matched JavaScript in 200 of 200 tests.",
+      href: "https://github.com/tymzar/harbor",
+      mockups: {
+        desktop: "/harbor-desktop.webp",
+        mobile: "/harbor-mobile.webp",
+      },
+      artworkBackground: "#c4d6dd",
+      date: "Oct 2026",
+      description:
+        "A weekend experiment in how far CSS can go. A small neural network decides how to reorder an interface on the user’s device, and its forward pass runs entirely in CSS: **388 microseconds** per prediction, matching the JavaScript reference in all 200 tests.",
+      technologies: ["CSS", "TypeScript"],
+    },
+    {
+      title: "Replot",
+      href: "https://replot.netlify.app/",
+      summary: "Give it a floor plan, get back rooms, areas and layout as data you can check.",
+      description:
+        "Floor plans hold a lot of information that’s locked in pixels. Replot’s computer vision pipeline detects rooms, refines their boundaries and returns structured geometry. A Django API tracks each job, and a Next.js interface lets you inspect every result.\n\n[Read how it works](/blog/replot-floor-plans-to-structured-insight)",
+      technologies: ["Python", "Django", "Next.js", "TypeScript", "OpenAPI"],
+      mockups: {
+        desktop: "/replot-desktop.webp",
+        mobile: "/replot-mobile.webp",
       },
     },
-    // {
-    //   title: "Edu & More Kids",
-    //   href: "https://www.kids.eduandmore.com",
-    //   active: true,
-    //   description:
-    //     "Edu & More Kids is one of the first web pages I have created. It is a website for a holiday camp for children. The website is built with **Angular**, **TypeScript**, **Material UI**.",
-    //   technologies: ["Angular", "TypeScript", "Material UI"],
-    //   links: [
-    //     {
-    //       type: "Website",
-    //       href: "https://www.kids.eduandmore.com",
-    //       icon: <Icons.globe className="size-4" />,
-    //     },
-    //   ],
-    //   mockups: {
-    //     mobile: "/emkids-430x880.png",
-    //     desktop: "/emkids-1200x750.png",
-    //   },
-    // },
+    {
+      title: "My portfolio",
+      href: "https://tymonzar.ski/",
+      description: "The site you’re on: my projects, research and writing in one place.",
+      technologies: ["Next.js", "HeroUI", "Tailwind CSS", "MDX"],
+      mockups: {
+        desktop: "/portfolio-desktop.webp",
+        mobile: "/portfolio-mobile.webp",
+      },
+    },
     {
       title: "Zielono Mi",
-      href: "",
-      active: true,
-      description:
-        "Zielono Mi is a e-commerce store for a florist and funeral wreaths. The website is built with **Next.js**, **TailwindCSS**, **DecapCMS**, and **Shopify**. It is a fully **SSR** website with **SEO** optimization which in combination with **Shopify** allows for easy management of the store.",
-      technologies: [
-        "Next.js",
-        "TailwindCSS",
-        "GraphQL",
-        "Netlify",
-        "DecapCMS",
-        "MDX",
-        "Shopify",
-      ],
-      links: [
-        {
-          type: "Website",
-          disabled: true,
-          href: "",
-          icon: <Icons.globe className="size-4" />,
-        },
-      ],
+      description: "An online shop for a florist: fast server-rendered pages, Shopify for orders, and a CMS the owners can edit themselves.",
+      technologies: ["Next.js", "Tailwind CSS", "GraphQL", "Decap CMS", "Shopify"],
       mockups: {
-        mobile: "/wiazankiwience-430x880.png",
         desktop: "/wiazankiwience-1200x750.png",
+        mobile: "/wiazankiwience-430x880.png",
       },
+    },
+    {
+      title: "Monte Carlo option pricing",
+      date: "Jun 2026",
+      description:
+        "How many simulations does it take to price an option? I priced European options on real market data, checked them against the Black–Scholes formula, and measured accuracy from **100,000 to 50 million paths**, plus the speed-up from 1 to 12 parallel processes on a SLURM cluster.",
+      technologies: ["Python", "SLURM", "MPI"],
+    },
+    {
+      title: "starter-web-extension",
+      date: "Sep 2025",
+      href: "https://github.com/tymzar/starter-web-extension",
+      description:
+        "A ready-to-go template for browser extensions with React, esbuild and Manifest V3, MIT-licensed. ResearchRadar’s extension for arXiv, bioRxiv and Overleaf is built on it.",
+      technologies: ["TypeScript", "React", "esbuild"],
     },
   ],
 };

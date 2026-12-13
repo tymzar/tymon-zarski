@@ -1,40 +1,22 @@
-import BlurFadeText, {
-  BLUR_FADE_DELAY,
-} from "@/components/magicui/blur-fade-text";
-import { Button } from "@heroui/react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-
 
 export default function NotFound() {
   return (
-    <section>
-      <div className="mx-auto w-full max-w-2xl space-y-8">
-        <div className="gap-2 flex justify-between">
-          <div className="flex-col flex flex-1 space-y-1.5">
-            <BlurFadeText
-              delay={BLUR_FADE_DELAY}
-              className="text-2xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-              yOffset={8}
-              text={`Hi, 404 here! This page doesn't exist.`}
-            />
-            <BlurFadeText
-              className="max-w-[600px] md:text-xl mt-4"
-              delay={BLUR_FADE_DELAY}
-              text={
-                "It seems you've lost your way. Let's get you back on track."
-              }
-            />
-            <Link href="/">
-              <Button
-                className="max-w-[300px]"
-                variant="primary"
-              >
-                Return to home page
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
+    <main className="portfolio">
+      <p className="text-sm font-medium text-muted sm:text-base">404</p>
+      <h1 className="mt-4 max-w-[790px] text-balance text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.05em]">
+        This page doesn’t exist.
+      </h1>
+      <p className="mt-4 max-w-[680px] text-pretty leading-relaxed text-muted sm:text-lg">
+        The link may be old, or the address may have a typo.
+      </p>
+      <Link
+        href="/"
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+      >
+        <ArrowLeft className="size-4" /> Back to the home page
+      </Link>
+    </main>
   );
 }
