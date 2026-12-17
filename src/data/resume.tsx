@@ -8,13 +8,13 @@ export const DATA = {
   url: "https://tymonzar.ski",
   location: "Zurich, Switzerland",
   description:
-    "Tymon Lesław Żarski is a senior software engineer in Zurich building AI products for Swiss financial institutions and Polish municipalities.",
+    "Tymon Lesław Żarski is a senior software engineer in Zurich building AI products for Swiss financial institutions and Poland’s public sector.",
   hero: {
     eyebrow: "Senior software engineer in Zurich, Switzerland",
     headline: "I’m happiest somewhere between an idea and a working product.",
     paragraphs: [
       "I’m Tymon, a software engineer based in Zurich. I love building products, experimenting with AI and figuring out how the two fit together. These days, I spend most of my time making sense of documents.",
-      "At Hypodossier, I build **Document AI** tools that help Swiss banks and other financial institutions turn documents into structured data and automate the work that follows. At IDEAS, I lead a team of five building a tool that helps municipal staff in Poland review notarial deeds.",
+      "At Hypodossier, I build **Document AI** tools that help Swiss banks and other financial institutions turn documents into structured data and automate the work that follows. At IDEAS, I led the development of AI tools for Poland’s public sector.",
       "I’m also the founding CTO of JobNab, and I build ResearchRadar in my spare time.",
     ],
   },
@@ -104,7 +104,7 @@ export const DATA = {
       start: "Aug 2025",
       end: "Present",
       description:
-        "Municipal staff in Poland read notarial deeds line by line. I lead the team of five behind ExtrAct, which reads each deed first so staff only review what it found. It gets about 95% of the details right across 350+ real deeds, and Poland’s Ministry of Digital Affairs presented it as roughly five times faster than doing it by hand.",
+        "As part of a five-person team, I led the development of AI tools for Poland’s public sector. I work directly with the client, mentor junior engineers and take features from design through deployment. I built a system that extracts information from documents and anonymizes personal data. One example of our work is ExtrAct, which helps municipal staff review notarial deeds. It achieved about 95% extraction accuracy on over 350 real deeds. Poland’s Ministry of Digital Affairs reported that it was roughly five times faster than manual review.",
     },
     {
       company: "JobNab",
