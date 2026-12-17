@@ -8,13 +8,14 @@ export const DATA = {
   url: "https://tymonzar.ski",
   location: "Zurich, Switzerland",
   description:
-    "Senior software engineer in Zurich building products end to end, from backend services and data pipelines to interfaces and the AI that reads documents.",
+    "Tymon Lesław Żarski is a senior software engineer in Zurich building AI products for Swiss financial institutions and Polish municipalities.",
   hero: {
     eyebrow: "Senior software engineer in Zurich, Switzerland",
-    headline: "I build products end\u00a0to\u00a0end. Lately, they read documents.",
+    headline: "I’m happiest somewhere between an idea and a working product.",
     paragraphs: [
-      "Five years of backend services, frontends and data pipelines, at a top-10 hedge fund, one of Poland’s largest banks and now in Zurich. I work across the whole path: the API, the queue behind it, the interface on top and the tests that keep it honest.",
-      "Today I build **document AI** for Swiss lenders at Hypodossier and lead a team of five at IDEAS. On the side, I’m the founding CTO of JobNab and I build ResearchRadar.",
+      "I’m Tymon, a software engineer based in Zurich. I love building products, experimenting with AI and figuring out how the two fit together. These days, I spend most of my time making sense of documents.",
+      "At Hypodossier, I build **Document AI** tools that help Swiss banks and other financial institutions turn documents into structured data and automate the work that follows. At IDEAS, I lead a team of five building a tool that helps municipal staff in Poland review notarial deeds.",
+      "I’m also the founding CTO of JobNab, and I build ResearchRadar in my spare time.",
     ],
   },
   cvUrl: "/Tymon_Zarski_CV.pdf",
